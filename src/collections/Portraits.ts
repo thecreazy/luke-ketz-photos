@@ -88,6 +88,18 @@ export const Portraits: CollectionConfig = {
           'The home floats about 13 portraits; tick the ones to use (it needs a question).',
       },
     },
+    {
+      name: 'pinFirst',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Pin first in its series',
+      admin: {
+        position: 'sidebar',
+        condition: (data) => Boolean(data?.series),
+        description:
+          'When the series is shown, this photo is always the first, whatever the order. In "All" it stays where it is in the order.',
+      },
+    },
     seoField,
   ],
   hooks: revalidateOnChange('portrait', 'portraits'),

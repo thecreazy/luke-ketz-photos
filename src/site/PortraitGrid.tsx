@@ -16,6 +16,8 @@ export type GridItem = {
   height: number
   color: string
   series: number | null
+  /** First of its series when the series is shown (not in "All"). */
+  pinFirst: boolean
 }
 
 type Props = {
@@ -46,9 +48,14 @@ export function PortraitGrid({ items, series, copy: it }: Props) {
   // The note of the series being shown: its year and description, written in the admin.
   const current = typeof filter === 'number' ? series.find((s) => s.id === filter) : undefined
 
-  const list = items.filter((i) =>
+  const inFilter = items.filter((i) =>
     filter === 'all' ? true : filter === 'single' ? i.series === null : i.series === filter,
   )
+  // In a series the pinned photos come first (the order among them is kept); "All" is untouched.
+  const list =
+    typeof filter === 'number'
+      ? [...inFilter.filter((i) => i.pinFirst), ...inFilter.filter((i) => !i.pinFirst)]
+      : inFilter
 
   return (
     <>

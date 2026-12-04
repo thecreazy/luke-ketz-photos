@@ -169,6 +169,10 @@ export interface Portrait {
    * The home floats about 13 portraits; tick the ones to use (it needs a question).
    */
   featured?: boolean | null;
+  /**
+   * When the series is shown, this photo is always the first, whatever the order. In "All" it stays where it is in the order.
+   */
+  pinFirst?: boolean | null;
   seo?: {
     /**
      * Max ~60 characters
@@ -876,6 +880,7 @@ export interface PortraitsSelect<T extends boolean = true> {
   slug?: T;
   order?: T;
   featured?: T;
+  pinFirst?: T;
   seo?:
     | T
     | {

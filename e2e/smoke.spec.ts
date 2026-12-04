@@ -576,6 +576,25 @@ test.describe('with a logged-in admin', () => {
       'Un progetto sulle stanze di chi vive da solo.',
     )
 
+    // "Pin first in its series": the pinned photo leads the series, and "All" keeps the normal order.
+    await page.request.patch(`/api/portraits/${withQuestion.doc.id}`, {
+      ...json,
+      data: { pinFirst: true },
+    })
+    await page.goto('/ritratti')
+    await page.getByRole('button', { name: /Casa dolce casa/ }).click()
+    await expect(page.locator('.tile').first()).toHaveAttribute(
+      'href',
+      `/ritratti/${withQuestion.doc.slug}`,
+    )
+    await page.getByRole('button', { name: /^Tutti/ }).click()
+    const hrefs = await page
+      .locator('.tile')
+      .evaluateAll((a) => a.map((e) => e.getAttribute('href')))
+    expect(hrefs.indexOf(`/ritratti/${noQuestion.doc.slug}`)).toBeLessThan(
+      hrefs.indexOf(`/ritratti/${withQuestion.doc.slug}`),
+    )
+
     // Without a question the page is titled by the series and shows its description;
     // there is no empty "La domanda" label.
     await page.goto(`/ritratti/${noQuestion.doc.slug}`)

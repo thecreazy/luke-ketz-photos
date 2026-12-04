@@ -30,6 +30,7 @@ export default async function Portraits() {
       width: p.width,
       height: p.height,
       color: p.dominantColor ?? 'var(--surface)',
+      pinFirst: Boolean(doc.pinFirst),
       series: typeof doc.series === 'object' && doc.series ? doc.series.id : (doc.series ?? null),
     }
   })
