@@ -1903,9 +1903,9 @@ main:focus {
 .sponsor-logo {
   display: inline-flex;
   align-items: center;
-  background: #f2eee8;
-  padding: 10px 16px;
-  border-radius: 3px;
+  /* No plate: the logo is shown as it is, with its own background. */
+  background: none;
+  padding: 0;
 }
 .sponsor-logo[data-light] {
   background: none;
