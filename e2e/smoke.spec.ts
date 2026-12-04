@@ -704,3 +704,32 @@ test('security headers: CSP on the public site only', async ({ request }) => {
   expect(admin.headers()['content-security-policy']).toBeUndefined()
   expect(admin.headers()['x-content-type-options']).toBe('nosniff')
 })
+
+test('the visit counter counts a page once per visitor, and the admin shows it', async ({
+  browser,
+  page,
+}) => {
+  // A visitor: no admin session, and a browser that is not "headless" (those are left out as robots).
+  const visitor = await browser.newContext({
+    baseURL: ORIGIN,
+    userAgent:
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+  })
+  const v = await visitor.newPage()
+  const hit = () => v.waitForResponse((r) => r.url().endsWith('/hit'))
+  const [first] = await Promise.all([hit(), v.goto('/ritratti')])
+  expect(first.status()).toBe(204)
+  // A reload within half an hour is the same view.
+  const [second] = await Promise.all([hit(), v.reload()])
+  expect(second.status()).toBe(204)
+  await visitor.close()
+
+  await page.goto('/admin/login', { waitUntil: 'networkidle' })
+  await page.locator('input[name=username]').fill(USERNAME)
+  await page.locator('input[name=password]').fill(PASSWORD)
+  await page.getByRole('button', { name: 'Login' }).click()
+  await expect(page).toHaveURL(/\/admin(\/)?$/)
+  await page.goto('/admin/stats')
+  await expect(page.getByRole('heading', { name: 'Statistics' })).toBeVisible()
+  await expect(page.locator('tr', { hasText: /^\/ritratti1$/ })).toHaveCount(1)
+})

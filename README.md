@@ -257,6 +257,17 @@ for 10 minutes; on top of that `src/proxy.ts` allows 10 login requests per 10 mi
   are `noindex` and never in the sitemap.
 - `not-found.tsx` and `error.tsx` give the public site its 404 and error pages (the only texts not in the admin).
 
+### Visit counter
+
+The public site counts its visits in its own database (no cookies, no third-party service). Each page sends its
+address to `POST /hit` (`src/site/Hits.tsx`, `src/app/(frontend)/hit/route.ts`); `src/lib/stats.ts` records it in
+four plain SQL tables (`stats_days`, `stats_pages`, `stats_visitors`, `stats_seen`, created by the `stats`
+migration). A visitor is a hash of address + browser + day, so it changes every day and nothing personal is kept.
+A reload of the same page within 30 minutes is not counted again; robots, "Do Not Track" and logged-in admins are
+left out, and a failing counter never touches the site. Luke reads the numbers in **admin → Statistics**
+(`/admin/stats`, `src/components/admin/StatsView.tsx`): today, 7 and 30 days, a daily chart and the top pages. The
+privacy policy should say that anonymous visit statistics are kept.
+
 ### Legal pages
 
 On a brand new site the first start also creates **Privacy policy** and **Cookie policy** as drafts, so they are not

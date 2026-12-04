@@ -31,6 +31,7 @@ const limiter = (name: string, attempts: number, window: `${number} m`) =>
 
 const login = limiter('login', 10, '10 m')
 const gallery = limiter('gallery', 5, '10 m')
+const hit = limiter('hit', 120, '1 m')
 
 // On Vercel the first x-forwarded-for entry is the client address.
 export const clientIp = (headers: Headers): string =>
@@ -49,3 +50,6 @@ const allow = async (rl: Ratelimit | null, key: string): Promise<boolean> => {
 
 export const allowLogin = (ip: string) => allow(login, ip)
 export const allowGalleryAttempt = (ip: string, slug: string) => allow(gallery, `${ip}:${slug}`)
+
+/** The visit counter is open to anyone: it only keeps one address from flooding it. */
+export const allowHit = (ip: string) => allow(hit, ip)

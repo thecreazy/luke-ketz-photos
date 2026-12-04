@@ -8,6 +8,7 @@ import * as migration_20261115_164107_dicono_di_me from './20261115_164107_dicon
 import * as migration_20261115_184909_dicono_di_me_domanda from './20261115_184909_dicono_di_me_domanda';
 import * as migration_20261117_091023_portraits_orderable from './20261117_091023_portraits_orderable';
 import * as migration_20261204_084431_portraits_pin_first from './20261204_084431_portraits_pin_first';
+import * as migration_20261204_155809_stats from './20261204_155809_stats';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261204_084431_portraits_pin_first.up,
     down: migration_20261204_084431_portraits_pin_first.down,
-    name: '20261204_084431_portraits_pin_first'
+    name: '20261204_084431_portraits_pin_first',
+  },
+  {
+    up: migration_20261204_155809_stats.up,
+    down: migration_20261204_155809_stats.down,
+    name: '20261204_155809_stats'
   },
 ];

@@ -7,6 +7,7 @@ import { env } from '@/lib/env'
 import { defaultOgImage } from '@/lib/metadata'
 import { NavTracker } from '@/site/BackLink'
 import { SYSTEM_TEXT } from '@/site/copy'
+import { Hits } from '@/site/Hits'
 import '@/site/site.css'
 
 const script = Nothing_You_Could_Do({
@@ -58,6 +59,7 @@ export default function FrontendLayout({ children }: { children: React.ReactNode
         </a>
         <Suspense fallback={null}>
           <NavTracker />
+          <Hits />
         </Suspense>
         {children}
       </body>

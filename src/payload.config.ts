@@ -48,6 +48,10 @@ export default buildConfig({
           Component: '/components/admin/UploadView#UploadView',
           path: '/upload-photos',
         },
+        stats: {
+          Component: '/components/admin/StatsView#StatsView',
+          path: '/stats',
+        },
       },
       afterNavLinks: ['/components/admin/NavLink#NavLink'],
     },
