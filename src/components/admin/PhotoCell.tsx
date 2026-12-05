@@ -5,23 +5,23 @@ import React from 'react'
 
 type Row = { url?: string | null }
 
-// A link to open the photo itself in a new tab, next to its alt text.
-export const PhotoCell = ({ rowData, cellData }: DefaultCellComponentProps) => {
+// A link to open the photo itself in a new tab (a column of the photo lists). The click does not
+// select the row, so it also works inside the picker drawer without choosing the photo.
+export const PhotoCell = ({ rowData }: DefaultCellComponentProps) => {
   const url = (rowData as Row).url
-  const alt = typeof cellData === 'string' ? cellData : ''
+  if (!url) return null
   return (
-    <span style={{ display: 'inline-flex', gap: 12, alignItems: 'baseline' }}>
-      {alt ? <span>{alt}</span> : null}
-      {url ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ textDecoration: 'underline' }}
-        >
-          Open photo
-        </a>
-      ) : null}
-    </span>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      style={{ textDecoration: 'underline' }}
+    >
+      Open photo
+    </a>
   )
 }
+
+// The field exists only as a list column: nothing to show in the edit form.
+export const NoField = () => null

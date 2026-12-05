@@ -17,14 +17,29 @@ export const Media: CollectionConfig = {
     crop: false,
     focalPoint: false,
   },
-  admin: { useAsTitle: 'filename', defaultColumns: ['alt', 'filename', 'width', 'height'] },
+  admin: {
+    useAsTitle: 'filename',
+    defaultColumns: ['alt', 'filename', 'width', 'height', 'openLink'],
+  },
   fields: [
+    {
+      // A column with a link to the photo. Not on the alt column: a custom cell there would
+      // replace Payload's own, and picking a photo from the list (in an article) would stop working.
+      name: 'openLink',
+      type: 'ui',
+      label: 'Open',
+      admin: {
+        components: {
+          Field: '/components/admin/PhotoCell#NoField',
+          Cell: '/components/admin/PhotoCell#PhotoCell',
+        },
+      },
+    },
     {
       name: 'alt',
       type: 'text',
       label: 'Alt text',
       admin: {
-        components: { Cell: '/components/admin/PhotoCell#PhotoCell' },
         description:
           'Describes the photo for people who cannot see it. Leave empty for portraits: the site then uses "Ritratto N°…" (editable in Pages → Ritratti).',
       },
