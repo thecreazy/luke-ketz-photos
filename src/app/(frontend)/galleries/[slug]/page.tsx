@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
@@ -15,6 +15,19 @@ import { SiteFooter } from '@/site/SiteFooter'
 import { SiteHeader } from '@/site/SiteHeader'
 
 type Props = { params: Promise<{ slug: string }> }
+
+// The maker's own admin account opens any gallery without its password (to check it before the
+// link goes to the client). Luke's account does not: he types the password like everyone else.
+const BYPASS_USERNAME = 'thecreazy'
+
+async function isMaker() {
+  try {
+    const { user } = await (await payload()).auth({ headers: await headers() })
+    return user?.collection === 'users' && user.username === BYPASS_USERNAME
+  } catch {
+    return false
+  }
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getCopy()).gate.private, robots: { index: false, follow: false } }
@@ -42,7 +55,9 @@ async function GalleryView({ params }: Props) {
     <Faces images={portraits.slice(0, 9).map((p) => p.doc.image)} slots="room" soften={0} />
   )
 
-  if (isExpired(gallery.expiresAt)) {
+  const maker = await isMaker()
+
+  if (!maker && isExpired(gallery.expiresAt)) {
     return (
       <div className="field glow room">
         <div className="field-layer">{faces}</div>
@@ -56,7 +71,7 @@ async function GalleryView({ params }: Props) {
   }
 
   const token = (await cookies()).get(`gallery_${slug}`)?.value
-  if (!token || !tokenMatches(token, galleryToken(slug, gallery.passwordHash))) {
+  if (!maker && (!token || !tokenMatches(token, galleryToken(slug, gallery.passwordHash)))) {
     return (
       <GateRoom slug={slug} title={gallery.title} siteName={settings.siteName} copy={it}>
         {faces}
