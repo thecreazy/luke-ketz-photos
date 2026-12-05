@@ -28,6 +28,8 @@ export const PrivateGalleries: CollectionConfig = {
       label: 'Password',
       virtual: true,
       admin: {
+        // Payload makes every virtual field read-only unless told otherwise.
+        readOnly: false,
         description: 'Type to set or change the password. Leave empty to keep the current one.',
       },
     },
