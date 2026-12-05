@@ -23,6 +23,7 @@ export const PrivateMedia: CollectionConfig = {
       type: 'text',
       label: 'Alt text',
       admin: {
+        components: { Cell: '/components/admin/PhotoCell#PhotoCell' },
         description:
           'Describes the photo for people who cannot see it. Leave empty to use the gallery title.',
       },

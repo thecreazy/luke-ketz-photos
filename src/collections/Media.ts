@@ -24,6 +24,7 @@ export const Media: CollectionConfig = {
       type: 'text',
       label: 'Alt text',
       admin: {
+        components: { Cell: '/components/admin/PhotoCell#PhotoCell' },
         description:
           'Describes the photo for people who cannot see it. Leave empty for portraits: the site then uses "Ritratto N°…" (editable in Pages → Ritratti).',
       },

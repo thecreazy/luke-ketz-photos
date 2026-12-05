@@ -662,8 +662,6 @@ export interface Page {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Link to share: /galleries/<slug>
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "private-galleries".
  */

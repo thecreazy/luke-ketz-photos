@@ -16,11 +16,15 @@ export const PrivateGalleries: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'expiresAt', 'accessCount'],
-    description: 'Link to share: /galleries/<slug>',
   },
   fields: [
     { name: 'title', type: 'text', required: true, label: 'Title' },
     slugField,
+    {
+      name: 'shareLink',
+      type: 'ui',
+      admin: { components: { Field: '/components/admin/ShareLink#ShareLink' } },
+    },
     { name: 'intro', type: 'textarea', label: 'Message for the client' },
     {
       name: 'newPassword',
@@ -69,7 +73,8 @@ export const PrivateGalleries: CollectionConfig = {
     },
     {
       name: 'photos',
-      type: 'relationship',
+      // `upload` (not `relationship`): its picker opens the photo list, where many can be ticked at once.
+      type: 'upload',
       relationTo: 'private-media',
       hasMany: true,
       label: 'Photos',
